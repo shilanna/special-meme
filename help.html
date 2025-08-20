@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>帮助中心 - 智汇论坛</title>
+    <style>
+        /* 保持与主站一致的样式 */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .help-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>帮助中心</h1>
+    
+    <div id="content" class="help-section">
+        <!-- 动态内容将在这里显示 -->
+    </div>
+    
+    <a href="index.html" class="btn">返回首页</a>
+
+    <script>
+        // 获取URL参数
+        const params = new URLSearchParams(window.location.search);
+        const section = params.get('section');
+        
+        const contentDiv = document.getElementById('content');
+        let htmlContent = '';
+        
+        // 根据参数显示不同内容
+        switch(section) {
+            case 'guide':
+                htmlContent = `
+                    <h2>新手指南</h2>
+                    <p>1. 注册账号</p>
+                    <p>2. 完善个人资料</p>
+                    <p>3. 浏览分区说明</p>
+                    <p><em>更多详细指南正在编写中...</em></p>
+                `;
+                break;
+            case 'rules':
+                htmlContent = `
+                    <h2>论坛规则</h2>
+                    <p>• 禁止发布违法内容</p>
+                    <p>• 尊重他人观点</p>
+                    <p>• 禁止广告刷屏</p>
+                    <p><em>完整版规则即将发布...</em></p>
+                `;
+                break;
+            case 'faq':
+                htmlContent = `
+                    <h2>常见问题</h2>
+                    <p>Q: 如何修改密码？</p>
+                    <p>A: 个人设置→安全设置</p>
+                    <p><em>更多问题整理中...</em></p>
+                `;
+                break;
+            case 'feedback':
+                htmlContent = `
+                    <h2>意见反馈</h2>
+                    <p>请发送邮件至：feedback@zhihuiluntan.com</p>
+                    <p>或通过站内信联系管理员</p>
+                `;
+                break;
+            default:
+                htmlContent = `
+                    <h2>帮助中心</h2>
+                    <p>请选择具体的帮助类别：</p>
+                    <ul>
+                        <li><a href="help.html?section=guide">新手指南</a></li>
+                        <li><a href="help.html?section=rules">论坛规则</a></li>
+                        <li><a href="help.html?section=faq">常见问题</a></li>
+                        <li><a href="help.html?section=feedback">意见反馈</a></li>
+                    </ul>
+                `;
+        }
+        
+        contentDiv.innerHTML = htmlContent;
+    </script>
+</body>
+</html>
